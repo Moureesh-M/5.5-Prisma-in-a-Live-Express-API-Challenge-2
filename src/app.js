@@ -5,6 +5,13 @@ const { purchaseItem, getOrdersByUser } = require('./order.controller');
 const app = express();
 app.use(express.json());
 
+app.get('/', (req, res) => {
+	res.json({
+		message: 'Prisma Express API is running',
+		endpoints: ['GET /products', 'GET /products/:id', 'POST /orders/purchase', 'GET /orders/:userId'],
+	});
+});
+
 app.get('/products', getProducts);
 app.get('/products/:id', getProductById);
 app.post('/orders/purchase', purchaseItem);
